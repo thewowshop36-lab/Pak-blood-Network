@@ -1,0 +1,6 @@
+{
+  "name": "Pakistan Blood Donor Network",
+  "description": "پاکستان بلڈ ڈونر نیٹ ورک - لائیو بلڈ ڈونرز، ایمرجنسی الرٹس اور فوری واٹس ایپ رابطہ",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
