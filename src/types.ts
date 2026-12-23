@@ -42,6 +42,7 @@ export interface BloodRequest {
   units_needed?: number | string;
   notes?: string;
   created_at?: string;
+  is_resolved?: boolean;
 }
 
 export interface NearbyCityMapping {

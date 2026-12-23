@@ -1,238 +1,246 @@
 export const pakistanProvinces: Record<string, string[]> = {
-  "پنجاب / Punjab": [
-    "خانیوال / Khanewal",
-    "لاہور / Lahore",
-    "ملتان / Multan",
-    "فیصل آباد / Faisalabad",
-    "راولپنڈی / Rawalpindi",
-    "گوجرانوالہ / Gujranwala",
-    "سیالکوٹ / Sialkot",
-    "بہاولپور / Bahawalpur",
-    "ساہیوال / Sahiwal",
-    "سرگودھا / Sargodha",
-    "وہاڑی / Vehari",
-    "شیخوپورہ / Sheikhupura",
-    "گجرات / Gujrat",
-    "قصور / Kasur",
-    "رحیم یار خان / Rahim Yar Khan",
-    "اوکاڑہ / Okara",
-    "ڈی جی خان / D.G. Khan",
-    "مظفر گڑھ / Muzaffargarh",
-    "منڈی بہاؤالدین / Mandi Bahauddin",
-    "ٹوبہ ٹیک سنگھ / Toba Tek Singh",
-    "جھنگ / Jhang",
-    "خوشاب / Khushab",
-    "میانوالی / Mianwali",
-    "لودھراں / Lodhran",
-    "بھکر / Bhakkar",
-    "بہاولنگر / Bahawalnagar",
-    "پاکپتن / Pakpattan",
-    "چکوال / Chakwal",
-    "اٹک / Attock",
-    "جہلم / Jhelum",
-    "چینیوٹ / Chiniot",
-    "حافظ آباد / Hafizabad",
-    "نارووال / Narowal",
-    "راجن پور / Rajanpur",
-    "احمد پور شرقیہ / Ahmedpur East"
+  "Punjab": [
+    "Khanewal",
+    "Lahore",
+    "Multan",
+    "Faisalabad",
+    "Rawalpindi",
+    "Gujranwala",
+    "Sialkot",
+    "Bahawalpur",
+    "Sahiwal",
+    "Sargodha",
+    "Vehari",
+    "Sheikhupura",
+    "Gujrat",
+    "Kasur",
+    "Rahim Yar Khan",
+    "Okara",
+    "D.G. Khan",
+    "Muzaffargarh",
+    "Mandi Bahauddin",
+    "Toba Tek Singh",
+    "Jhang",
+    "Khushab",
+    "Mianwali",
+    "Lodhran",
+    "Bhakkar",
+    "Bahawalnagar",
+    "Pakpattan",
+    "Chakwal",
+    "Attock",
+    "Jhelum",
+    "Chiniot",
+    "Hafizabad",
+    "Narowal",
+    "Rajanpur",
+    "Ahmedpur East"
   ],
-  "سندھ / Sindh": [
-    "کراچی / Karachi",
-    "حیدرآباد / Hyderabad",
-    "سکھر / Sukkur",
-    "لاڑکانہ / Larkana",
-    "نوابشاہ / Nawabshah",
-    "میرپور خاص / Mirpur Khas",
-    "بدین / Badin",
-    "گھوٹکی / Ghotki",
-    "جیکب آباد / Jacobabad",
-    "جامشورو / Jamshoro",
-    "کشمور / Kashmore",
-    "مٹیاری / Matiari",
-    "نوشہروفیروز / Naushahro Feroze",
-    "شکارپور / Shikarpur",
-    "ٹنڈو الہ یار / Tando Allahyar",
-    "ٹنڈو محمد خان / Tando Muhammad Khan",
-    "تھرپارکر / Tharparkar",
-    "عمرکوٹ / Umerkot"
+  "Sindh": [
+    "Karachi",
+    "Hyderabad",
+    "Sukkur",
+    "Larkana",
+    "Nawabshah",
+    "Mirpur Khas",
+    "Badin",
+    "Ghotki",
+    "Jacobabad",
+    "Jamshoro",
+    "Kashmore",
+    "Matiari",
+    "Naushahro Feroze",
+    "Shikarpur",
+    "Tando Allahyar",
+    "Tando Muhammad Khan",
+    "Tharparkar",
+    "Umerkot"
   ],
-  "خیبر پختونخوا / KPK": [
-    "پشاور / Peshawar",
-    "مردان / Mardan",
-    "ایبٹ آباد / Abbottabad",
-    "سوات / Swat",
-    "ڈیرہ اسماعیل خان / D.I. Khan",
-    "کوہاٹ / Kohat",
-    "بنوں / Bannu",
-    "ہری پور / Haripur",
-    "صوابی / Swabi",
-    "چارسدہ / Charsadda",
-    "نوشہرہ / Nowshera",
-    "چترال / Chitral",
-    "ٹانک / Tank"
+  "KPK": [
+    "Peshawar",
+    "Mardan",
+    "Abbottabad",
+    "Swat",
+    "D.I. Khan",
+    "Kohat",
+    "Bannu",
+    "Haripur",
+    "Swabi",
+    "Charsadda",
+    "Nowshera",
+    "Chitral",
+    "Tank"
   ],
-  "بلوچستان / Balochistan": [
-    "کوئٹہ / Quetta",
-    "گوادر / Gwadar",
-    "خضدار / Khuzdar",
-    "لسبیلہ / Lasbela",
-    "مستونگ / Mastung",
-    "سبی / Sibi",
-    "ژوب / Zhob"
+  "Balochistan": [
+    "Quetta",
+    "Gwadar",
+    "Khuzdar",
+    "Lasbela",
+    "Mastung",
+    "Sibi",
+    "Zhob"
   ],
-  "اسلام آباد / Islamabad": [
-    "اسلام آباد / Islamabad Capital Territory"
+  "Islamabad": [
+    "Islamabad Capital Territory"
   ],
-  "آزاد کشمیر و گلگت / AJK & GB": [
-    "مظفر آباد / Muzaffarabad",
-    "میرپور / Mirpur",
-    "راولاکوٹ / Rawalakot",
-    "گلگت / Gilgit",
-    "سکردو / Skardu",
-    "ہنزہ / Hunza"
+  "AJK & GB": [
+    "Muzaffarabad",
+    "Mirpur",
+    "Rawalakot",
+    "Gilgit",
+    "Skardu",
+    "Hunza"
   ]
 };
 
-// Common Tehsils for key districts to make local donation fast
 export const cityTehsils: Record<string, string[]> = {
-  "خانیوال / Khanewal": [
-    "خانیوال سٹی / Khanewal City",
-    "کبیروالا / Kabirwala",
-    "میاں چنوں / Mian Channu",
-    "جہانیاں / Jahanian",
-    "عبدالحکیم / Abdul Hakeem"
+  "Khanewal": [
+    "Khanewal City",
+    "Kabirwala",
+    "Mian Channu",
+    "Jahanian",
+    "Abdul Hakeem"
   ],
-  "ملتان / Multan": [
-    "ملتان سٹی / Multan City",
-    "ملتان کینٹ / Multan Cantt",
-    "شجاع آباد / Shujabad",
-    "جلال پور پیروالا / Jalalpur Pirwala"
+  "Multan": [
+    "Multan City",
+    "Multan Cantt",
+    "Shujabad",
+    "Jalalpur Pirwala"
   ],
-  "لاہور / Lahore": [
-    "گلبرگ / Gulberg",
-    "ماڈل ٹاؤن / Model Town",
-    "ڈی ایچ اے / DHA",
-    "جوہر ٹاؤن / Johar Town",
-    "اقبال ٹاؤن / Allama Iqbal Town",
-    "شاہدرہ / Shahdara",
-    "کینٹ / Cantt"
+  "Lahore": [
+    "Gulberg",
+    "Model Town",
+    "DHA",
+    "Johar Town",
+    "Allama Iqbal Town",
+    "Shahdara",
+    "Cantt"
   ],
-  "فیصل آباد / Faisalabad": [
-    "فیصل آباد سٹی / Faisalabad City",
-    "جڑانوالہ / Jaranwala",
-    "سمندری / Samundri",
-    "تاندرلیانوالہ / Tandlianwala"
+  "Faisalabad": [
+    "Faisalabad City",
+    "Jaranwala",
+    "Samundri",
+    "Tandlianwala"
   ],
-  "راولپنڈی / Rawalpindi": [
-    "راولپنڈی کینٹ / Cantt",
-    "صدر / Saddar",
-    "سیٹلائٹ ٹاؤن / Satellite Town",
-    "گوجر خان / Gujar Khan",
-    "ٹیکسلا / Taxila"
+  "Rawalpindi": [
+    "Cantt",
+    "Saddar",
+    "Satellite Town",
+    "Gujar Khan",
+    "Taxila"
   ],
-  "کراچی / Karachi": [
-    "صدر / Saddar",
-    "گلشن اقبال / Gulshan-e-Iqbal",
-    "کورنگی / Korangi",
-    "کلفٹن / Clifton",
-    "نارتھ ناظم آباد / North Nazimabad",
-    "ملیر / Malir"
+  "Karachi": [
+    "Saddar",
+    "Gulshan-e-Iqbal",
+    "Korangi",
+    "Clifton",
+    "North Nazimabad",
+    "Malir"
   ]
 };
 
-// Neighboring districts mapping for instant backup donors
 export const nearbyCities: Record<string, string[]> = {
-  "خانیوال / Khanewal": [
-    "ملتان / Multan",
-    "وہاڑی / Vehari",
-    "ساہیوال / Sahiwal",
-    "ٹوبہ ٹیک سنگھ / Toba Tek Singh",
-    "لودھراں / Lodhran",
-    "جھنگ / Jhang"
+  "Khanewal": [
+    "Multan",
+    "Vehari",
+    "Sahiwal",
+    "Toba Tek Singh",
+    "Lodhran",
+    "Jhang"
   ],
-  "ملتان / Multan": [
-    "خانیوال / Khanewal",
-    "مظفر گڑھ / Muzaffargarh",
-    "لودھراں / Lodhran",
-    "بہاولپور / Bahawalpur",
-    "وہاڑی / Vehari"
+  "Multan": [
+    "Khanewal",
+    "Muzaffargarh",
+    "Lodhran",
+    "Bahawalpur",
+    "Vehari"
   ],
-  "لاہور / Lahore": [
-    "شیخوپورہ / Sheikhupura",
-    "قصور / Kasur",
-    "گوجرانوالہ / Gujranwala",
-    "اوکاڑہ / Okara"
+  "Lahore": [
+    "Sheikhupura",
+    "Kasur",
+    "Gujranwala",
+    "Okara"
   ],
-  "فیصل آباد / Faisalabad": [
-    "چینیوٹ / Chiniot",
-    "ٹوبہ ٹیک سنگھ / Toba Tek Singh",
-    "جھنگ / Jhang",
-    "شیخوپورہ / Sheikhupura"
+  "Faisalabad": [
+    "Chiniot",
+    "Toba Tek Singh",
+    "Jhang",
+    "Sheikhupura"
   ],
-  "ساہیوال / Sahiwal": [
-    "اوکاڑہ / Okara",
-    "پاکپتن / Pakpattan",
-    "خانیوال / Khanewal",
-    "وہاڑی / Vehari"
+  "Sahiwal": [
+    "Okara",
+    "Pakpattan",
+    "Khanewal",
+    "Vehari"
   ],
-  "وہاڑی / Vehari": [
-    "خانیوال / Khanewal",
-    "لودھراں / Lodhran",
-    "بہاولنگر / Bahawalnagar",
-    "پاکپتن / Pakpattan"
+  "Vehari": [
+    "Khanewal",
+    "Lodhran",
+    "Bahawalnagar",
+    "Pakpattan"
   ],
-  "راولپنڈی / Rawalpindi": [
-    "اسلام آباد / Islamabad Capital Territory",
-    "اٹک / Attock",
-    "چکوال / Chakwal",
-    "جہلم / Jhelum"
+  "Rawalpindi": [
+    "Islamabad Capital Territory",
+    "Attock",
+    "Chakwal",
+    "Jhelum"
   ],
-  "اسلام آباد / Islamabad Capital Territory": [
-    "راولپنڈی / Rawalpindi",
-    "ہری پور / Haripur",
-    "ایبٹ آباد / Abbottabad"
+  "Islamabad Capital Territory": [
+    "Rawalpindi",
+    "Haripur",
+    "Abbottabad"
   ]
 };
 
-export const bloodCompatibility: Record<string, { canGiveTo: string[]; canReceiveFrom: string[]; tagUrdu: string }> = {
+export const bloodCompatibility: Record<string, { canGiveTo: string[]; canReceiveFrom: string[]; tag: string }> = {
   "O-": {
     canGiveTo: ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"],
     canReceiveFrom: ["O-"],
-    tagUrdu: "یونیورسل ڈونر (سب کو خون دے سکتا ہے)"
+    tag: "Universal Donor (can donate to all blood types)"
   },
   "O+": {
     canGiveTo: ["O+", "A+", "B+", "AB+"],
     canReceiveFrom: ["O+", "O-"],
-    tagUrdu: "سب سے زیادہ مطلوب بلڈ گروپ"
+    tag: "Most Requested Blood Group"
   },
   "A-": {
     canGiveTo: ["A-", "A+", "AB-", "AB+"],
     canReceiveFrom: ["A-", "O-"],
-    tagUrdu: "نایاب بلڈ گروپ"
+    tag: "Rare Blood Group"
   },
   "A+": {
     canGiveTo: ["A+", "AB+"],
     canReceiveFrom: ["A+", "A-", "O+", "O-"],
-    tagUrdu: "عام دستیاب بلڈ گروپ"
+    tag: "Commonly Available Blood Group"
   },
   "B-": {
     canGiveTo: ["B-", "B+", "AB-", "AB+"],
     canReceiveFrom: ["B-", "O-"],
-    tagUrdu: "نایاب بلڈ گروپ"
+    tag: "Rare Blood Group"
   },
   "B+": {
     canGiveTo: ["B+", "AB+"],
     canReceiveFrom: ["B+", "B-", "O+", "O-"],
-    tagUrdu: "پاکستان میں سب سے زیادہ پایا جانے والا گروپ"
+    tag: "Most Common Blood Group in Pakistan"
   },
   "AB-": {
     canGiveTo: ["AB-", "AB+"],
     canReceiveFrom: ["AB-", "A-", "B-", "O-"],
-    tagUrdu: "انتہائی نایاب بلڈ گروپ"
+    tag: "Very Rare Blood Group"
   },
   "AB+": {
     canGiveTo: ["AB+"],
     canReceiveFrom: ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"],
-    tagUrdu: "یونیورسل وصول کنندہ (ہر کسی سے خون لے سکتا ہے)"
+    tag: "Universal Recipient (can receive from all blood types)"
   }
 };
+
+export function findProvinceForCity(cityName: string): string | null {
+  const target = cityName.trim().toLowerCase();
+  for (const [province, cities] of Object.entries(pakistanProvinces)) {
+    if (cities.some((c) => c.toLowerCase() === target)) {
+      return province;
+    }
+  }
+  return null;
+}

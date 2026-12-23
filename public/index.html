@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Blood Donor Network | پاکستان بلڈ پورٹل</title>
+    <meta name="description" content="پاکستان کا سب سے بڑا لائیو بلڈ ڈونر نیٹ ورک - فوری واٹس ایپ اور کال پر بلڈ ڈونرز سے رابطہ">
+    
+    <!-- PWA & App Icons -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/app-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#dc2626">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pak Blood">
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans Arabic', 'Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- React, ReactDOM, Babel, Supabase CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        body { font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen selection:bg-rose-600 selection:text-white transition-colors duration-200">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        // Supabase Live Client
+        const SUPABASE_URL = "https://mvqnekaobsyreegkouca.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_WuDQresEEX_duONM1RwKbg_zVYtxoV0";
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Visual awareness campaigns with HD photography
+        const campaigns = [
+          {
+            id: 1,
+            titleUrdu: "تھیلیسیمیا کے معصوم بچوں کی جان بچائیں",
+            titleEn: "Save Innocent Thalassemia Children",
+            descUrdu: "پاکستان میں ہر سال ۵ ہزار سے زائد بچے تھیلیسیمیا کے ساتھ پیدا ہوتے ہیں جنہیں ہر ۱۵ دن بعد خون کی اشد ضرورت ہوتی ہے۔ آپ کا ایک عطیہ ان کے چہروں پر مسکراہٹ اور والدین کو جینے کی امید دیتا ہے۔",
+            highlights: ["پاکستان میں ۱ لاکھ سے زائد رجسٹرڈ مریض بچے", "ہر بچے کو ماہانہ ۲ بوتلیں تازہ خون درکار", "۱۰۰٪ مفت اور محفوظ ترسیل"],
+            image: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80",
+            tag: "زندگی کا تحفہ",
+            color: "bg-rose-600",
+            icon: "🩸"
+          },
+          {
+            id: 2,
+            titleUrdu: "ایک بوتل خون، تین زندگیوں کی ضمانت",
+            titleEn: "One Blood Bag Saves 3 Human Lives",
+            descUrdu: "جدید ٹیکنالوجی سے ایک بوتل خون سے ریڈ سیلز، پلازما اور پلیٹلیٹس الگ کر کے ۳ مختلف مریضوں کی جان بچائی جاتی ہے۔ یہ بہترین صدقہ جاریہ ہے۔",
+            highlights: ["۱ یونٹ خون سے ۳ مریضوں کا علاج", "قرآن: جس نے ایک انسان کو بچایا گویا تمام انسانیت کو بچایا", "محض ۱۵ منٹ میں عظیم نیکی"],
+            image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=800&q=80",
+            tag: "صدقہ جاریہ",
+            color: "bg-emerald-600",
+            icon: "🤲"
+          },
+          {
+            id: 3,
+            titleUrdu: "خون کا عطیہ آپ کے اپنے دل اور صحت کے لیے مفید",
+            titleEn: "Health Benefits of Blood Donation",
+            descUrdu: "طبی تحقیق کے مطابق خون دینے سے دل کے دورے کا خطرہ ۸۸ فیصد تک کم ہو جاتا ہے اور ہڈیوں کا گودا متحرک ہو کر نیا تروتازہ خون تیار کرتا ہے۔",
+            highlights: ["دل کے دورے کے خطرے میں ۸۸٪ کمی", "نیا اور تروتازہ خون بننے کا قدرتی عمل", "جسم میں آئرن کا محفوظ توازن"],
+            image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+            tag: "طبی فوائد",
+            color: "bg-sky-600",
+            icon: "🩺"
+          },
+          {
+            id: 4,
+            titleUrdu: "ایمرجنسی و حادثات میں فوری خون کی فراہمی",
+            titleEn: "Emergency Accident & Trauma Relief",
+            descUrdu: "روڈ حادثات اور ہنگامی سرجری کے دوران پہلے ۶۰ منٹ (Golden Hour) فیصلہ کن ہوتے ہیں جہاں فوری خون انسانی زندگی بچاتا ہے۔",
+            highlights: ["سنہری گھنٹے میں فوری دستیابی", "ہسپتالوں کے چکروں اور پریشانی سے نجات", "۱ کلک پر قریبی ڈونرز سے رابطہ"],
+            image: "https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=800&q=80",
+            tag: "ہنگامی خدمت",
+            color: "bg-amber-600",
+            icon: "🚑"
+          }
+        ];
+
+        // Avatar images for donor cards
+        const avatarImages = [
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
+          "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=150&q=80",
+          "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80"
+        ];
+
+        // Pakistan Locations Hierarchy
+        const pakistanProvinces = {
+          "پنجاب / Punjab": [
+            "خانیوال / Khanewal", "لاہور / Lahore", "ملتان / Multan", "فیصل آباد / Faisalabad", 
+            "راولپنڈی / Rawalpindi", "گوجرانوالہ / Gujranwala", "سیالکوٹ / Sialkot", "بہاولپور / Bahawalpur", 
+            "ساہیوال / Sahiwal", "سرگودھا / Sargodha", "وہاڑی / Vehari", "شیخوپورہ / Sheikhupura", 
+            "گجرات / Gujrat", "قصور / Kasur", "رحیم یار خان / Rahim Yar Khan", "اوکاڑہ / Okara", 
+            "ڈی جی خان / D.G. Khan", "مظفر گڑھ / Muzaffargarh", "منڈی بہاؤالدین / Mandi Bahauddin", 
+            "ٹوبہ ٹیک سنگھ / Toba Tek Singh", "جھنگ / Jhang", "خوشاب / Khushab", "میانوالی / Mianwali", 
+            "لودھراں / Lodhran", "بھکر / Bhakkar", "بہاولنگر / Bahawalnagar", "پاکپتن / Pakpattan", 
+            "چکوال / Chakwal", "اٹک / Attock", "جہلم / Jhelum", "چینیوٹ / Chiniot", "حافظ آباد / Hafizabad", 
+            "نارووال / Narowal", "راجن پور / Rajanpur", "احمد پور شرقیہ / Ahmedpur East"
+          ],
+          "سندھ / Sindh": [
+            "کراچی / Karachi", "حیدرآباد / Hyderabad", "سکھر / Sukkur", "لاڑکانہ / Larkana", 
+            "نوابشاہ / Nawabshah", "میرپور خاص / Mirpur Khas", "بدین / Badin", "گھوٹکی / Ghotki"
+          ],
+          "خیبر پختونخوا / KPK": [
+            "پشاور / Peshawar", "مردان / Mardan", "ایبٹ آباد / Abbottabad", "سوات / Swat", 
+            "ڈیرہ اسماعیل خان / D.I. Khan", "کوہاٹ / Kohat", "بنوں / Bannu"
+          ],
+          "بلوچستان / Balochistan": ["کوئٹہ / Quetta", "گوادر / Gwadar", "خضدار / Khuzdar"],
+          "اسلام آباد / Islamabad": ["اسلام آباد / Islamabad Capital Territory"]
+        };
+
+        const nearbyCities = {
+          "خانیوال / Khanewal": ["ملتان / Multan", "وہاڑی / Vehari", "ساہیوال / Sahiwal", "ٹوبہ ٹیک سنگھ / Toba Tek Singh", "لودھراں / Lodhran"],
+          "ملتان / Multan": ["خانیوال / Khanewal", "مظفر گڑھ / Muzaffargarh", "لودھراں / Lodhran", "بہاولپور / Bahawalpur"],
+          "لاہور / Lahore": ["شیخوپورہ / Sheikhupura", "قصور / Kasur", "گوجرانوالہ / Gujranwala", "اوکاڑہ / Okara"],
+          "فیصل آباد / Faisalabad": ["چینیوٹ / Chiniot", "ٹوبہ ٹیک سنگھ / Toba Tek Singh", "جھنگ / Jhang"]
+        };
+
+        const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+
+        function App() {
+          const [lang, setLang] = useState('ur');
+          // DEFAULT TO CLEAN WHITE THEME
+          const [theme, setTheme] = useState(() => localStorage.getItem('portal_theme') || 'light');
+          const isDark = theme === 'dark';
+
+          const [donors, setDonors] = useState([]);
+          const [requests, setRequests] = useState([]);
+          const [loading, setLoading] = useState(true);
+
+          const [activeTab, setActiveTab] = useState('donors');
+          const [activeSlide, setActiveSlide] = useState(0);
+
+          // Location
+          const [selectedCity, setSelectedCity] = useState(() => {
+            return localStorage.getItem('saved_blood_city') || 'خانیوال / Khanewal';
+          });
+
+          // Filters
+          const [selectedBlood, setSelectedBlood] = useState('All / تمام');
+          const [searchQuery, setSearchQuery] = useState('');
+
+          // Modals
+          const [showRegisterModal, setShowRegisterModal] = useState(false);
+          const [showPostReqModal, setShowPostReqModal] = useState(false);
+          const [selectedCampaign, setSelectedCampaign] = useState(null);
+          const [showHelplinesModal, setShowHelplinesModal] = useState(false);
+          const [showGuideModal, setShowGuideModal] = useState(false);
+
+          // Forms
+          const [donorForm, setDonorForm] = useState({
+            name: '', bloodgroup: 'O+', province: 'پنجاب / Punjab', city: 'خانیوال / Khanewal', tehsil: '', phone: ''
+          });
+          const [reqForm, setReqForm] = useState({
+            patient_name: '', blood_group: 'O+', province: 'پنجاب / Punjab', city: 'خانیوال / Khanewal', hospital: '', contact: '', urgency: 'فوری'
+          });
+
+          // Voting Poll State
+          const [pollVotes, setPollVotes] = useState({
+            pledge: 1340,
+            already: 890,
+            prayer: 1720
+          });
+          const [hasVotedPoll, setHasVotedPoll] = useState(() => {
+            return localStorage.getItem('blood_poll_voted') || null;
+          });
+
+          // Donor Prayers State
+          const [donorVotes, setDonorVotes] = useState({});
+
+          useEffect(() => {
+            fetchData();
+          }, []);
+
+          useEffect(() => {
+            localStorage.setItem('portal_theme', theme);
+            if (theme === 'dark') {
+              document.documentElement.classList.add('dark');
+              document.body.className = "bg-slate-950 text-slate-100 min-h-screen selection:bg-rose-600 selection:text-white transition-colors duration-200";
+            } else {
+              document.documentElement.classList.remove('dark');
+              document.body.className = "bg-slate-50 text-slate-900 min-h-screen selection:bg-rose-600 selection:text-white transition-colors duration-200";
+            }
+          }, [theme]);
+
+          useEffect(() => {
+            if (selectedCity) {
+              localStorage.setItem('saved_blood_city', selectedCity);
+              setDonorForm(prev => ({ ...prev, city: selectedCity }));
+              setReqForm(prev => ({ ...prev, city: selectedCity }));
+            }
+          }, [selectedCity]);
+
+          const fetchData = async () => {
+            setLoading(true);
+            try {
+              const { data: dData } = await supabase.from('donors').select('*').order('id', { ascending: false });
+              if (dData) setDonors(dData);
+              const { data: rData } = await supabase.from('requests').select('*').order('id', { ascending: false });
+              if (rData) setRequests(rData);
+            } catch (e) {
+              console.error(e);
+            } finally {
+              setLoading(false);
+            }
+          };
+
+          const handleVoteOption = (key) => {
+            if (hasVotedPoll) return;
+            setPollVotes(prev => ({ ...prev, [key]: prev[key] + 1 }));
+            setHasVotedPoll(key);
+            localStorage.setItem('blood_poll_voted', key);
+            alert(lang === 'ur' ? 'آپ کا ووٹ کامیابی سے درج ہو گیا ہے۔ جزاک اللہ خیراً!' : 'Vote recorded! Thank you!');
+          };
+
+          const handleVoteForDonor = (donorId) => {
+            const key = `donor_vote_${donorId}`;
+            if (localStorage.getItem(key)) return;
+            setDonorVotes(prev => ({ ...prev, [donorId]: (prev[donorId] || 15) + 1 }));
+            localStorage.setItem(key, 'true');
+          };
+
+          const totalPollVotes = pollVotes.pledge + pollVotes.already + pollVotes.prayer;
+
+          const counts = useMemo(() => {
+            const map = { "A+": 0, "A-": 0, "B+": 0, "B-": 0, "O+": 0, "O-": 0, "AB+": 0, "AB-": 0 };
+            donors.forEach(d => {
+              const bg = d.bloodgroup || d.bloodGroup;
+              if (bg && map[bg] !== undefined) {
+                if (!selectedCity || d.city === selectedCity) map[bg]++;
+              }
+            });
+            return map;
+          }, [donors, selectedCity]);
+
+          const filteredDonors = useMemo(() => {
+            return donors.filter(d => {
+              const bg = d.bloodgroup || d.bloodGroup || '';
+              const matchBlood = selectedBlood === 'All / تمام' || bg === selectedBlood;
+              const matchCity = !selectedCity || d.city === selectedCity;
+              let matchSearch = true;
+              if (searchQuery.trim()) {
+                const q = searchQuery.toLowerCase().trim();
+                matchSearch = (d.name || '').toLowerCase().includes(q) ||
+                              (d.city || '').toLowerCase().includes(q) ||
+                              (d.tehsil || '').toLowerCase().includes(q) ||
+                              bg.toLowerCase().includes(q);
+              }
+              return matchBlood && matchCity && matchSearch;
+            });
+          }, [donors, selectedBlood, selectedCity, searchQuery]);
+
+          const backupDonors = useMemo(() => {
+            const neighbors = nearbyCities[selectedCity] || [];
+            if (neighbors.length === 0) return [];
+            return donors.filter(d => {
+              const isNeighbor = neighbors.includes(d.city);
+              const bg = d.bloodgroup || d.bloodGroup || '';
+              const matchBlood = selectedBlood === 'All / تمام' || bg === selectedBlood;
+              return isNeighbor && matchBlood;
+            });
+          }, [donors, selectedCity, selectedBlood]);
+
+          const handleRegisterSubmit = async (e) => {
+            e.preventDefault();
+            if (!donorForm.name || !donorForm.phone) return alert('نام اور فون نمبر درج کریں۔');
+            try {
+              const { data, error } = await supabase.from('donors').insert([donorForm]).select();
+              if (error) {
+                alert("خرابی: " + error.message);
+              } else {
+                setDonors([data[0], ...donors]);
+                setShowRegisterModal(false);
+                alert('جزاک اللہ! آپ بطور ڈونر رجسٹر ہو گئے ہیں۔');
+              }
+            } catch (err) {
+              alert(err.message);
+            }
+          };
+
+          const handleRequestSubmit = async (e) => {
+            e.preventDefault();
+            if (!reqForm.patient_name || !reqForm.contact || !reqForm.hospital) return alert('تمام خانے پر کریں۔');
+            try {
+              const { data, error } = await supabase.from('requests').insert([reqForm]).select();
+              if (error) {
+                alert("خرابی: " + error.message);
+              } else {
+                setRequests([data[0], ...requests]);
+                setShowPostReqModal(false);
+                alert('خون کی ضرورت کی اپیل پوسٹ ہو گئی ہے!');
+              }
+            } catch (err) {
+              alert(err.message);
+            }
+          };
+
+          return (
+            <div className={`min-h-screen flex flex-col justify-between transition-colors duration-200 overflow-x-hidden max-w-full pb-20 sm:pb-0 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`} dir={lang === 'ur' ? 'rtl' : 'ltr'}>
+              <div>
+                {/* TOP EMERGENCY HOTLINE RIBBON */}
+                <div className="bg-gradient-to-r from-red-700 via-rose-700 to-red-800 text-white text-[11px] sm:text-xs py-1.5 px-3 shadow-inner">
+                  <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+                    <div className="flex items-center gap-2">
+                      <span className="animate-pulse flex items-center gap-1 font-black bg-white/20 px-2 py-0.5 rounded-full text-[10px]">
+                        🚨 {lang === 'ur' ? 'ایمرجنسی بلڈ کال' : 'Emergency Blood'}
+                      </span>
+                      <span className="font-bold hidden sm:inline">{lang === 'ur' ? 'پاکستان ایمرجنسی ہیلپ لائنز:' : 'Pakistan Emergency Helplines:'}</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-[11px] font-extrabold">
+                      <a href="tel:1122" className="flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded transition">
+                        <span>🚑</span>
+                        <span>{lang === 'ur' ? 'ریسکیو 1122' : 'Rescue 1122'}</span>
+                      </a>
+                      <a href="tel:115" className="flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded transition">
+                        <span>🚐</span>
+                        <span>{lang === 'ur' ? 'ایدھی 115' : 'Edhi 115'}</span>
+                      </a>
+                      <a href="tel:1030" className="flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded transition hidden sm:flex">
+                        <span>🩸</span>
+                        <span>{lang === 'ur' ? 'ہلال احمر 1030' : 'Red Crescent 1030'}</span>
+                      </a>
+                      <button 
+                        onClick={() => setShowHelplinesModal(true)} 
+                        className="underline hover:text-amber-200 text-[10px] cursor-pointer"
+                      >
+                        {lang === 'ur' ? 'تمام نمبرز' : 'All Numbers'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* HEADER */}
+                <header className={`sticky top-0 z-40 backdrop-blur-md border-b shadow-sm ${isDark ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-200'}`}>
+                  <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+                    <div onClick={() => { setSelectedBlood('All / تمام'); setActiveTab('donors'); }} className="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0">
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-rose-600 to-red-800 flex items-center justify-center text-lg sm:text-xl text-white shadow-md shadow-rose-600/30 shrink-0">
+                        🩸
+                      </div>
+                      <div className="truncate">
+                        <h1 className={`text-sm sm:text-lg font-black flex items-center gap-1.5 truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                          <span>{lang === 'ur' ? 'پاکستان بلڈ پورٹل' : 'Pakistan Blood Portal'}</span>
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block shrink-0"></span>
+                        </h1>
+                        <p className="text-[10px] sm:text-[11px] text-rose-600 font-bold truncate">
+                          {lang === 'ur' ? 'قومی لائیو بلڈ ڈونر نیٹ ورک' : 'Live National Blood Donor Network'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                      {/* Emergency Call Quick Button on Mobile */}
+                      <button
+                        onClick={() => setShowHelplinesModal(true)}
+                        className="sm:hidden bg-red-600/10 text-red-600 border border-red-200 dark:border-red-900 px-2 py-1.5 rounded-xl text-xs font-black flex items-center gap-1"
+                      >
+                        <span>📞</span>
+                        <span>1122</span>
+                      </button>
+
+                      {/* White / Dark Mode Toggle */}
+                      <button
+                        onClick={() => setTheme(isDark ? 'light' : 'dark')}
+                        className={`p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-black transition flex items-center gap-1 border ${
+                          isDark ? 'bg-slate-800 text-amber-300 border-slate-700' : 'bg-slate-100 text-slate-800 border-slate-200'
+                        }`}
+                        title={isDark ? 'وائٹ موڈ' : 'ڈارک موڈ'}
+                      >
+                        <span>{isDark ? '☀️' : '🌙'}</span>
+                        <span className="hidden md:inline">{isDark ? 'وائٹ موڈ' : 'ڈارک موڈ'}</span>
+                      </button>
+
+                      <button onClick={() => setLang(lang === 'ur' ? 'en' : 'ur')} className={`px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-black border ${
+                        isDark ? 'bg-slate-800 text-rose-400 border-slate-700' : 'bg-rose-50 text-rose-700 border-rose-200'
+                      }`}>
+                        {lang === 'ur' ? 'English' : 'اردو'}
+                      </button>
+
+                      {/* Desktop Only Header Action Buttons */}
+                      <button onClick={() => setShowPostReqModal(true)} className="hidden sm:inline-flex items-center gap-1 bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 rounded-xl font-black text-xs shadow-sm">
+                        <span>🚨</span>
+                        <span>{lang === 'ur' ? 'خون درکار ہے' : 'Need Blood'}</span>
+                      </button>
+                      <button onClick={() => setShowRegisterModal(true)} className="hidden sm:inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-500 text-white px-3.5 py-2 rounded-xl font-black text-xs shadow-md shadow-rose-600/20">
+                        <span>+</span>
+                        <span>{lang === 'ur' ? 'ڈونر بنیں' : 'Register'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* MOBILE-DEDICATED QUICK-ACTION BAR (Native app feel) */}
+                  <div className={`sm:hidden grid grid-cols-2 gap-2 px-3 py-2 border-t ${
+                    isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-100/90 border-slate-200'
+                  }`}>
+                    <button
+                      onClick={() => setShowPostReqModal(true)}
+                      className="bg-amber-500 active:bg-amber-600 text-slate-950 py-2 px-3 rounded-xl font-black text-xs shadow-sm flex items-center justify-center gap-1.5 transition active:scale-95"
+                    >
+                      <span>🚨</span>
+                      <span>{lang === 'ur' ? 'خون کی ضرورت ہے' : 'Need Blood'}</span>
+                    </button>
+                    <button
+                      onClick={() => setShowRegisterModal(true)}
+                      className="bg-rose-600 active:bg-rose-700 text-white py-2 px-3 rounded-xl font-black text-xs shadow-md shadow-rose-600/30 flex items-center justify-center gap-1.5 transition active:scale-95"
+                    >
+                      <span className="text-sm font-black">+</span>
+                      <span>{lang === 'ur' ? 'بلڈ ڈونر بنیں' : 'Register Donor'}</span>
+                    </button>
+                  </div>
+                </header>
+
+                {/* HERO SECTION WITH PHOTO BACKGROUND */}
+                <section className={`relative overflow-hidden py-8 sm:py-10 px-4 border-b text-center ${
+                  isDark ? 'bg-slate-950 border-slate-800' : 'bg-gradient-to-b from-rose-50/70 via-white to-slate-50 border-slate-200'
+                }`}>
+                  <img
+                    src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1600&q=80"
+                    alt="Blood Donation Drive"
+                    className={`absolute inset-0 w-full h-full object-cover object-center filter scale-105 ${
+                      isDark ? 'opacity-15 brightness-75' : 'opacity-10 brightness-110'
+                    }`}
+                  />
+                  <div className={`absolute inset-0 ${isDark ? 'bg-gradient-to-b from-slate-950/80 via-slate-950/95 to-slate-950' : 'bg-gradient-to-b from-white/70 via-white/90 to-slate-50'}`} />
+
+                  <div className="max-w-4xl mx-auto relative z-10">
+                    <span className={`inline-block px-3 sm:px-4 py-1 rounded-full text-[11px] sm:text-xs font-black mb-3 border shadow-2xs ${
+                      isDark ? 'bg-rose-500/10 text-rose-400 border-rose-500/25' : 'bg-rose-100 text-rose-900 border-rose-200'
+                    }`}>
+                      وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا
+                    </span>
+                    <h2 className={`text-xl sm:text-3xl md:text-4xl font-black leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                      {lang === 'ur' ? 'اپنے شہر اور علاقے میں فوری بلڈ ڈونر تلاش کریں' : 'Find Verified Blood Donors Instantly in Your City'}
+                    </h2>
+                    <p className={`text-xs sm:text-sm max-w-xl mx-auto mt-2 leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                      {lang === 'ur' ? 'خانیوال سمیت پاکستان کے تمام اضلاع میں ایک کلک پر واٹس ایپ اور کال کے ذریعے بلڈ ڈونرز سے رابطہ کریں۔' : 'Connect with donors in Khanewal and across Pakistan via 1-click WhatsApp & Call.'}
+                    </p>
+
+                    <div className="flex items-center justify-center gap-3 sm:gap-6 mt-5 flex-wrap">
+                      <div className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl shadow-sm border ${isDark ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'}`}>
+                        <span className="text-base sm:text-lg font-black text-rose-600">{donors.length}</span>
+                        <span className={`text-[10px] sm:text-xs block font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{lang === 'ur' ? 'رجسٹرڈ ڈونرز' : 'Donors'}</span>
+                      </div>
+                      <div className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl shadow-sm border ${isDark ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'}`}>
+                        <span className="text-base sm:text-lg font-black text-amber-600">{requests.length}</span>
+                        <span className={`text-[10px] sm:text-xs block font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{lang === 'ur' ? 'ہنگامی اپیلیں' : 'Requests'}</span>
+                      </div>
+                      <div className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl shadow-sm border ${isDark ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'}`}>
+                        <span className="text-base sm:text-lg font-black text-emerald-600">{totalPollVotes.toLocaleString()}</span>
+                        <span className={`text-[10px] sm:text-xs block font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{lang === 'ur' ? 'حمایت اور ووٹ' : 'Pledges'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <main className="max-w-7xl mx-auto px-3 sm:px-4 py-5 sm:py-6">
+                  {/* PHOTO AWARENESS CAMPAIGN 4-GRID (All 4 Campaigns visible on mobile and desktop) */}
+                  <div className="mb-8">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <h3 className={`text-base sm:text-lg font-black flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                          <span>📸</span>
+                          <span>{lang === 'ur' ? 'قومی آگاہی مہمات اور انسانیت کی خدمت' : 'Awareness Campaigns & Causes'}</span>
+                        </h3>
+                        <p className={`text-[11px] sm:text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                          {lang === 'ur' ? 'کسی بھی مہم پر کلک کریں اور مکمل تفصیل و گائیڈ ملاحظہ کریں:' : 'Tap any campaign to view full story, guidance and details:'}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* 4 CARDS: 2x2 on Mobile, 4-Cols on Desktop */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4">
+                      {campaigns.map((camp) => (
+                        <div
+                          key={camp.id}
+                          onClick={() => setSelectedCampaign(camp)}
+                          className={`group relative rounded-2xl overflow-hidden cursor-pointer border transition-all duration-200 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-end min-h-[190px] sm:min-h-[240px] ${
+                            isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-white'
+                          }`}
+                        >
+                          <img
+                            src={camp.image}
+                            alt={camp.titleUrdu}
+                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" />
+                          <div className="relative z-10 p-3 sm:p-4 text-white">
+                            <span className={`inline-block text-[10px] sm:text-xs font-black px-2 py-0.5 rounded-full text-white mb-1 shadow-sm ${camp.color}`}>
+                              {camp.icon} {camp.tag}
+                            </span>
+                            <h4 className="text-xs sm:text-sm font-black line-clamp-2 leading-snug drop-shadow-sm">
+                              {lang === 'ur' ? camp.titleUrdu : camp.titleEn}
+                            </h4>
+                            <div className="mt-2 flex items-center justify-between text-[10px] text-rose-300 font-bold">
+                              <span>{lang === 'ur' ? 'تفصیل دیکھیں ←' : 'Read details →'}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* EMERGENCY ALERT */}
+                  {requests.length > 0 && (
+                    <div className="bg-gradient-to-r from-red-600 to-rose-700 text-white rounded-2xl p-4 mb-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <span className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-xl animate-bounce">🚨</span>
+                        <div>
+                          <span className="bg-black/30 text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full">
+                            {lang === 'ur' ? 'انتہائی ہنگامی اپیل' : 'Emergency Alert'}
+                          </span>
+                          <p className="text-sm font-black mt-1">
+                            {requests[0].patient_name} — <span className="text-amber-200 px-1.5 py-0.5 bg-black/40 rounded">{requests[0].blood_group}</span> ({requests[0].hospital}, {requests[0].city})
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <a href={`https://wa.me/92${requests[0].contact ? requests[0].contact.replace(/[^0-9]/g, '').slice(-10) : ''}`} target="_blank" className="bg-emerald-500 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow">
+                          💬 {lang === 'ur' ? 'واٹس ایپ' : 'WhatsApp'}
+                        </a>
+                        <a href={`tel:${requests[0].contact}`} className="bg-white text-rose-900 px-3 py-2 rounded-xl text-xs font-black shadow">
+                          📞 {lang === 'ur' ? 'کال کریں' : 'Call'}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* LOCATION & 3D BLOOD GROUP SELECTOR */}
+                  <div className={`border rounded-3xl p-5 mb-6 space-y-4 shadow-sm ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className={`text-xs font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>📍 {lang === 'ur' ? 'آپ کا شہر:' : 'City:'}</span>
+                        <select
+                          value={selectedCity}
+                          onChange={(e) => setSelectedCity(e.target.value)}
+                          className={`border rounded-xl px-3 py-2 text-xs font-bold outline-none ${isDark ? 'bg-slate-950 border-rose-500/40 text-rose-300' : 'bg-slate-50 border-rose-300 text-rose-700'}`}
+                        >
+                          {Object.keys(pakistanProvinces).map(prov => (
+                            <optgroup key={prov} label={prov}>
+                              {pakistanProvinces[prov].map(c => (
+                                <option key={c} value={c}>{c}</option>
+                              ))}
+                            </optgroup>
+                          ))}
+                        </select>
+
+                        <div className="hidden sm:flex items-center gap-1.5">
+                          {['خانیوال / Khanewal', 'ملتان / Multan', 'لاہور / Lahore', 'فیصل آباد / Faisalabad'].map(c => (
+                            <button
+                              key={c}
+                              onClick={() => setSelectedCity(c)}
+                              className={`text-[11px] px-2.5 py-1 rounded-lg border font-bold ${
+                                selectedCity === c
+                                  ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                                  : isDark ? 'bg-slate-800 text-slate-400 border-slate-700' : 'bg-slate-100 text-slate-600 border-slate-200'
+                              }`}
+                            >
+                              {c.split(' / ')[0]}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="w-full lg:w-80">
+                        <input
+                          type="text"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder={lang === 'ur' ? 'نام، علاقہ یا گروپ تلاش کریں...' : 'Search donor or area...'}
+                          className={`w-full border rounded-2xl px-4 py-2 text-xs outline-none focus:border-rose-500 ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`}
+                        />
+                      </div>
+                    </div>
+
+                    {/* 3D Blood Badges */}
+                    <div className={`pt-3 border-t ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                      <div className="flex justify-between items-center mb-3">
+                        <span className={`text-xs font-bold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>🩸 {lang === 'ur' ? 'بلڈ گروپ منتخب کریں:' : 'Select Blood Group:'}</span>
+                        {selectedBlood !== 'All / تمام' && (
+                          <button onClick={() => setSelectedBlood('All / تمام')} className="text-xs text-rose-600 underline font-semibold">
+                            {lang === 'ur' ? 'تمام دیکھیں' : 'Show All'}
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+                        {bloodGroups.map(bg => {
+                          const isSel = selectedBlood === bg;
+                          const count = counts[bg] || 0;
+                          return (
+                            <button
+                              key={bg}
+                              onClick={() => setSelectedBlood(isSel ? 'All / تمام' : bg)}
+                              className={`relative p-3 rounded-2xl text-center transition flex flex-col items-center justify-center ${
+                                isSel
+                                  ? 'bg-gradient-to-b from-rose-600 to-rose-900 text-white shadow-md ring-2 ring-rose-500 -translate-y-1'
+                                  : isDark
+                                  ? 'bg-slate-950 text-slate-200 border border-slate-800 hover:border-rose-500'
+                                  : 'bg-white text-slate-800 border border-slate-200 hover:border-rose-400 shadow-xs'
+                              }`}
+                            >
+                              <span className="text-lg font-black mb-1">{bg}</span>
+                              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                                isSel ? 'bg-black/40 text-rose-200' : isDark ? 'bg-slate-800 text-slate-400' : 'bg-slate-100 text-slate-600'
+                              }`}>
+                                {count} {lang === 'ur' ? 'ڈونرز' : ''}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* TABS */}
+                  <div className={`flex border-b mb-6 ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                    <button
+                      onClick={() => setActiveTab('donors')}
+                      className={`pb-3 px-6 font-extrabold text-sm md:text-base border-b-2 transition ${activeTab === 'donors' ? 'border-rose-500 text-rose-600' : 'border-transparent text-slate-400'}`}
+                    >
+                      🩸 {lang === 'ur' ? 'دستیاب بلڈ ڈونرز' : 'Available Donors'} ({filteredDonors.length})
+                    </button>
+                    <button
+                      onClick={() => setActiveTab('requests')}
+                      className={`pb-3 px-6 font-extrabold text-sm md:text-base border-b-2 transition ${activeTab === 'requests' ? 'border-amber-500 text-amber-600' : 'border-transparent text-slate-400'}`}
+                    >
+                      🚨 {lang === 'ur' ? 'ہنگامی درخواستیں' : 'Requests'} ({requests.length})
+                    </button>
+                  </div>
+
+                  {/* DONORS LIST */}
+                  {activeTab === 'donors' && (
+                    <div>
+                      {loading ? (
+                        <p className="text-center py-12 text-xs text-slate-400">لوڈ ہو رہا ہے...</p>
+                      ) : filteredDonors.length === 0 ? (
+                        <div className={`border rounded-3xl p-10 text-center max-w-md mx-auto shadow-sm ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                          <p className={`text-sm font-bold mb-4 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{selectedCity} میں اس وقت کوئی ڈونر نہیں ملا۔</p>
+                          <button onClick={() => setShowRegisterModal(true)} className="bg-rose-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow">
+                            + بطور پہلا ڈونر رجسٹر ہوں
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                          {filteredDonors.map((d, i) => {
+                            const bg = d.bloodgroup || d.bloodGroup || 'O+';
+                            const pClean = (d.phone || '').replace(/[^0-9]/g, '');
+                            const waNum = pClean.startsWith('03') ? '92' + pClean.slice(1) : pClean;
+                            const waMsg = encodeURIComponent(`السلام علیکم ${d.name} بھائی! مریض کے لیے فوری خون گروپ (${bg}) کی ضرورت ہے۔ کیا آپ دستیاب ہیں؟`);
+                            const avatar = avatarImages[Math.abs((d.name || 'A').charCodeAt(0)) % avatarImages.length];
+                            const donorVotesCount = donorVotes[d.id] || (Math.floor(((d.name || '').length * 7) % 35) + 12);
+                            const hasVotedThisDonor = !!localStorage.getItem(`donor_vote_${d.id}`);
+
+                            return (
+                              <div key={d.id || i} className={`border rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between ${
+                                isDark ? 'bg-slate-900 border-slate-800 hover:border-rose-500/50' : 'bg-white border-slate-200 hover:border-rose-400'
+                              }`}>
+                                <div>
+                                  <div className="flex items-center justify-between mb-3">
+                                    <div className="flex items-center gap-3">
+                                      <div className="relative">
+                                        <img src={avatar} alt={d.name} className="w-13 h-13 rounded-2xl object-cover border-2 border-slate-200 shadow-sm" />
+                                        <span className="absolute -bottom-1 -right-1 bg-rose-600 text-white font-black text-[11px] px-1.5 py-0.5 rounded-lg border border-white shadow">
+                                          {bg}
+                                        </span>
+                                      </div>
+                                      <div>
+                                        <h4 className={`font-extrabold text-base ${isDark ? 'text-white' : 'text-slate-900'}`}>{d.name}</h4>
+                                        <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>📍 {d.city} {d.tehsil ? `(${d.tehsil})` : ''}</p>
+                                      </div>
+                                    </div>
+                                    <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                                      دستیاب
+                                    </span>
+                                  </div>
+
+                                  {/* Donor Prayer / Vote */}
+                                  <div className={`flex items-center justify-between rounded-xl px-3 py-1.5 mb-3 border ${
+                                    isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                                  }`}>
+                                    <div className="flex items-center gap-1.5 text-xs">
+                                      <span>❤️</span>
+                                      <span className="font-bold text-rose-600">{donorVotesCount}</span>
+                                      <span className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>دعائیں و ووٹ</span>
+                                    </div>
+                                    <button
+                                      onClick={() => handleVoteForDonor(d.id)}
+                                      disabled={hasVotedThisDonor}
+                                      className={`text-[11px] font-bold px-2 py-1 rounded-lg border ${
+                                        hasVotedThisDonor
+                                          ? 'bg-rose-100 text-rose-700 border-rose-200'
+                                          : isDark ? 'bg-slate-800 text-slate-300 border-slate-700' : 'bg-white text-slate-700 border-slate-200 shadow-2xs'
+                                      }`}
+                                    >
+                                      {hasVotedThisDonor ? '✓ دعا دی گئی' : '🤲 دعا / ووٹ دیں'}
+                                    </button>
+                                  </div>
+                                </div>
+
+                                <div className={`pt-3 border-t grid grid-cols-2 gap-2 mt-2 ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                                  <a href={`https://wa.me/${waNum}?text=${waMsg}`} target="_blank" className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-3 py-2 rounded-xl text-xs font-bold text-center transition shadow-2xs">
+                                    💬 واٹس ایپ
+                                  </a>
+                                  <a href={`tel:${d.phone}`} className="bg-rose-600 hover:bg-rose-500 text-white px-3 py-2 rounded-xl text-xs font-black text-center shadow-sm">
+                                    📞 کال کریں
+                                  </a>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* NEARBY DISTRICTS */}
+                      {backupDonors.length > 0 && (
+                        <div className={`mt-12 pt-8 border-t ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                          <h3 className={`text-base font-bold mb-4 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                            🔄 {selectedCity.split(' / ')[0]} کے قریبی اضلاع کے دستیاب ڈونرز
+                          </h3>
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            {backupDonors.slice(0, 6).map((d, i) => (
+                              <div key={i} className={`border rounded-2xl p-4 flex flex-col justify-between ${
+                                isDark ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+                              }`}>
+                                <div className="flex items-center gap-3 mb-3">
+                                  <span className="w-10 h-10 rounded-xl bg-rose-600 text-white font-black flex items-center justify-center text-sm">{d.bloodgroup}</span>
+                                  <div>
+                                    <h4 className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>{d.name}</h4>
+                                    <p className="text-xs text-rose-600">📍 {d.city}</p>
+                                  </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                  <a href={`https://wa.me/92${(d.phone || '').replace(/[^0-9]/g, '').slice(-10)}`} target="_blank" className="bg-emerald-50 text-emerald-700 text-xs py-1.5 rounded-lg text-center font-bold border border-emerald-200">💬 واٹس ایپ</a>
+                                  <a href={`tel:${d.phone}`} className="bg-rose-600 text-white text-xs py-1.5 rounded-lg text-center font-bold shadow-2xs">📞 کال</a>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* REQUESTS LIST */}
+                  {activeTab === 'requests' && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                      {requests.map((r, i) => (
+                        <div key={i} className={`border rounded-2xl p-5 shadow-sm flex flex-col justify-between ${
+                          isDark ? 'bg-slate-900 border-amber-500/30' : 'bg-white border-amber-300'
+                        }`}>
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <span className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-300 font-black text-lg flex items-center justify-center">
+                                {r.blood_group}
+                              </span>
+                              <div>
+                                <h4 className={`font-bold text-base ${isDark ? 'text-white' : 'text-slate-900'}`}>{r.patient_name}</h4>
+                                <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>🏥 {r.hospital}, {r.city}</p>
+                              </div>
+                            </div>
+                            <span className="bg-rose-50 text-rose-600 border border-rose-200 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                              {r.urgency || 'فوری'}
+                            </span>
+                          </div>
+                          <div className={`pt-3 border-t grid grid-cols-2 gap-2 ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
+                            <a href={`https://wa.me/92${(r.contact || '').replace(/[^0-9]/g, '').slice(-10)}`} target="_blank" className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs py-2 rounded-xl text-center font-bold">💬 واٹس ایپ</a>
+                            <a href={`tel:${r.contact}`} className="bg-amber-500 text-slate-950 text-xs py-2 rounded-xl text-center font-black shadow-2xs">📞 کال کریں</a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* COMMUNITY VOTE & PLEDGE POLL SECTION */}
+                  <div className={`mt-12 border rounded-3xl p-6 sm:p-8 shadow-sm ${
+                    isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+                  }`}>
+                    <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                      <div>
+                        <span className="text-rose-600 font-bold text-xs uppercase">عوامی رائے دہی و ووٹ</span>
+                        <h3 className={`text-base sm:text-xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>کیا آپ ضرورت پڑنے پر خون کا عطیہ دینے کے لیے تیار ہیں؟</h3>
+                      </div>
+                      <div className={`border px-4 py-2 rounded-2xl text-center ${isDark ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                        <span className="text-lg font-black text-rose-600">{totalPollVotes.toLocaleString()}</span>
+                        <span className={`text-[11px] block font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>کل ووٹ</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 space-y-3">
+                      {[
+                        { key: 'pledge', icon: '🩸', text: 'ہاں! میں ایمرجنسی میں خون کا عطیہ دینے کا عہد کرتا ہوں ❤️', votes: pollVotes.pledge },
+                        { key: 'already', icon: '🙌', text: 'میں پہلے بھی خون دے چکا ہوں اور دوبارہ بھی دوں گا 🏅', votes: pollVotes.already },
+                        { key: 'prayer', icon: '✨', text: 'میں تمام مریضوں کے لیے شفاء کی دعا کرتا ہوں 🤲', votes: pollVotes.prayer }
+                      ].map((item) => {
+                        const percent = totalPollVotes > 0 ? Math.round((item.votes / totalPollVotes) * 100) : 0;
+                        const isVoted = hasVotedPoll === item.key;
+                        return (
+                          <div
+                            key={item.key}
+                            onClick={() => handleVoteOption(item.key)}
+                            className={`p-4 rounded-2xl border transition flex items-center justify-between cursor-pointer ${
+                              isVoted
+                                ? 'bg-rose-50 border-rose-500 ring-2 ring-rose-300'
+                                : isDark ? 'bg-slate-950 border-slate-800 hover:border-rose-500' : 'bg-slate-50 border-slate-200 hover:border-rose-400'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="text-2xl">{item.icon}</span>
+                              <div>
+                                <h5 className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>{item.text}</h5>
+                                {hasVotedPoll && <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{item.votes.toLocaleString()} ووٹ</span>}
+                              </div>
+                            </div>
+                            <div>
+                              {hasVotedPoll ? (
+                                <span className="bg-rose-600 text-white font-black text-xs px-3 py-1 rounded-xl shadow">{percent}%</span>
+                              ) : (
+                                <button className="bg-rose-600 text-white font-black text-xs px-4 py-2 rounded-xl shadow cursor-pointer">ووٹ دیں</button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </main>
+              </div>
+
+              {/* FOOTER */}
+              <footer className={`border-t py-6 px-4 text-center text-xs ${isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-500 shadow-2xs'}`}>
+                <p>© 2026 پاکستان بلڈ پورٹل۔ انسانیت کی خدمت ہمارا نصب العین ہے۔</p>
+              </footer>
+
+              {/* REGISTER MODAL */}
+              {showRegisterModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+                  <div className={`w-full max-w-md border rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto ${isDark ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'}`}>
+                    <div className={`flex justify-between items-center pb-3 border-b ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                      <h3 className="font-bold text-base">بطور بلڈ ڈونر رجسٹر ہوں</h3>
+                      <button onClick={() => setShowRegisterModal(false)} className="text-slate-400 hover:text-rose-600 text-lg">✕</button>
+                    </div>
+                    <form onSubmit={handleRegisterSubmit} className="mt-4 space-y-3">
+                      <div>
+                        <label className="text-xs font-bold block mb-1">مکمل نام *</label>
+                        <input type="text" required value={donorForm.name} onChange={e => setDonorForm({...donorForm, name: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} placeholder="مثال: محمد احمد" />
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold block mb-1">بلڈ گروپ *</label>
+                        <select value={donorForm.bloodgroup} onChange={e => setDonorForm({...donorForm, bloodgroup: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm font-bold text-rose-600 ${isDark ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                          {bloodGroups.map(bg => <option key={bg} value={bg}>{bg}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold block mb-1">موبائل / واٹس ایپ نمبر *</label>
+                        <input type="tel" required value={donorForm.phone} onChange={e => setDonorForm({...donorForm, phone: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} placeholder="03001234567" />
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold block mb-1">شہر *</label>
+                        <select value={donorForm.city} onChange={e => setDonorForm({...donorForm, city: e.target.value})} className={`w-full border rounded-xl p-2 text-xs font-bold ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`}>
+                          {pakistanProvinces["پنجاب / Punjab"].map(c => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold block mb-1">تحصیل یا محلہ (اختیاری)</label>
+                        <input type="text" value={donorForm.tehsil} onChange={e => setDonorForm({...donorForm, tehsil: e.target.value})} placeholder="مثلاً: کبیروالا، میاں چنوں، کینٹ" className={`w-full border rounded-xl px-3 py-2 text-xs ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} />
+                      </div>
+                      <button type="submit" className="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 rounded-xl mt-3 shadow-md">
+                        رجسٹریشن مکمل کریں
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              )}
+
+              {/* POST REQUEST MODAL */}
+              {showPostReqModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+                  <div className={`w-full max-w-md border rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto ${isDark ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'}`}>
+                    <div className={`flex justify-between items-center pb-3 border-b ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
+                      <h3 className="font-bold text-base">خون کی ہنگامی ضرورت پوسٹ کریں</h3>
+                      <button onClick={() => setShowPostReqModal(false)} className="text-slate-400 hover:text-rose-600 text-lg">✕</button>
+                    </div>
+                    <form onSubmit={handleRequestSubmit} className="mt-4 space-y-3">
+                      <div>
+                        <label className="text-xs font-bold block mb-1">مریض کا نام *</label>
+                        <input type="text" required value={reqForm.patient_name} onChange={e => setReqForm({...reqForm, patient_name: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} placeholder="مریض کا نام" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="text-xs font-bold block mb-1">بلڈ گروپ *</label>
+                          <select value={reqForm.blood_group} onChange={e => setReqForm({...reqForm, blood_group: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm font-bold text-rose-600 ${isDark ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                            {bloodGroups.map(bg => <option key={bg} value={bg}>{bg}</option>)}
+                          </select>
+                        </div>
+                        <div>
+                          <label className="text-xs font-bold block mb-1">شہر *</label>
+                          <select value={reqForm.city} onChange={e => setReqForm({...reqForm, city: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-xs ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`}>
+                            {pakistanProvinces["پنجاب / Punjab"].map(c => <option key={c} value={c}>{c}</option>)}
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold block mb-1">ہسپتال کا نام *</label>
+                        <input type="text" required value={reqForm.hospital} onChange={e => setReqForm({...reqForm, hospital: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} placeholder="مثال: DHQ ہسپتال خانیوال" />
+                      </div>
+                      <div>
+                        <label className="text-xs font-bold block mb-1">رابطہ نمبر (واٹس ایپ والا) *</label>
+                        <input type="tel" required value={reqForm.contact} onChange={e => setReqForm({...reqForm, contact: e.target.value})} className={`w-full border rounded-xl px-3 py-2 text-sm ${isDark ? 'bg-slate-950 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} placeholder="03001234567" />
+                      </div>
+                      <button type="submit" className="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-3 rounded-xl mt-3 shadow-md">
+                        📢 اپیل جاری کریں
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              )}
+
+              {/* CAMPAIGN DETAIL MODAL POPUP */}
+              {selectedCampaign && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs">
+                  <div className={`w-full max-w-lg border rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col ${
+                    isDark ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+                  }`}>
+                    <div className="relative h-48 sm:h-56 shrink-0 bg-slate-950">
+                      <img src={selectedCampaign.image} alt={selectedCampaign.titleUrdu} className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-black/30" />
+                      <button
+                        onClick={() => setSelectedCampaign(null)}
+                        className="absolute top-3 right-3 bg-black/60 hover:bg-black text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold z-10"
+                      >
+                        ✕
+                      </button>
+                      <div className="absolute bottom-3 inset-x-4">
+                        <span className={`inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full text-white mb-1 shadow ${selectedCampaign.color}`}>
+                          {selectedCampaign.icon} {selectedCampaign.tag}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-black text-white leading-tight drop-shadow">
+                          {lang === 'ur' ? selectedCampaign.titleUrdu : selectedCampaign.titleEn}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+                      <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                        {selectedCampaign.descUrdu}
+                      </p>
+
+                      {selectedCampaign.highlights && (
+                        <div className={`p-3 sm:p-4 rounded-2xl border ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-rose-50/60 border-rose-100'}`}>
+                          <h4 className="text-xs font-black text-rose-600 mb-2 flex items-center gap-1.5">
+                            <span>✨</span>
+                            <span>اہم حقائق و رہنمائی:</span>
+                          </h4>
+                          <ul className="space-y-1.5 text-xs">
+                            {selectedCampaign.highlights.map((h, i) => (
+                              <li key={i} className="flex items-start gap-2">
+                                <span className="text-rose-500 font-bold">•</span>
+                                <span>{h}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="pt-2 flex items-center gap-2">
+                        <button
+                          onClick={() => {
+                            setSelectedCampaign(null);
+                            setShowRegisterModal(true);
+                          }}
+                          className="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-black py-3 rounded-2xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2"
+                        >
+                          <span>❤️</span>
+                          <span>میں ڈونر بن کر جان بچانا چاہتا ہوں</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* EMERGENCY HELPLINES MODAL */}
+              {showHelplinesModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs">
+                  <div className={`w-full max-w-md border rounded-3xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto ${
+                    isDark ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+                  }`}>
+                    <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">🚨</span>
+                        <div>
+                          <h3 className="font-black text-base">پاکستان ایمرجنسی و بلڈ ہیلپ لائنز</h3>
+                          <p className="text-[10px] text-rose-600 font-bold">بغیر انٹرنیٹ کے بھی ڈائریکٹ کال کریں</p>
+                        </div>
+                      </div>
+                      <button onClick={() => setShowHelplinesModal(false)} className="text-slate-400 hover:text-rose-600 text-lg">✕</button>
+                    </div>
+
+                    <div className="mt-4 space-y-2.5">
+                      {[
+                        { name: "ریسکیو 1122 (پنجاب، کے پی، سندھ)", num: "1122", desc: "فوری ایمبولینس و حادثاتی طبی امداد", icon: "🚑" },
+                        { name: "ایدھی ایمبولینس سروس", num: "115", desc: "ملک گیر ایمبولینس نیٹ ورک", icon: "🚐" },
+                        { name: "پاکستان ہلال احمر بلڈ بینک", num: "1030", desc: "سرکاری مصدقہ بلڈ سپلائی ہیلپ لائن", icon: "🩸" },
+                        { name: "چھیپا ویلفیئر سروس", num: "1020", desc: "ایمرجنسی ریسکیو و ایمبولینس", icon: "🏥" },
+                        { name: "فاطمید فاؤنڈیشن (تھلیسیمیا سنٹر)", num: "021-111-328-464", desc: "خون کی بیماریاں اور انتقال خون", icon: "❤️" },
+                        { name: "سندس فاؤنڈیشن بلڈ سروس", num: "042-111-786-327", desc: "مفت خون کی فراہمی برائے تھیلیسیمیا", icon: "✨" }
+                      ].map((hl, i) => (
+                        <div key={i} className={`p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+                          isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                        }`}>
+                          <div className="min-w-0">
+                            <h4 className="text-xs font-black flex items-center gap-1.5 truncate">
+                              <span>{hl.icon}</span>
+                              <span>{hl.name}</span>
+                            </h4>
+                            <p className="text-[10px] text-slate-500 truncate mt-0.5">{hl.desc}</p>
+                          </div>
+                          <a
+                            href={`tel:${hl.num.replace(/[^0-9]/g, '')}`}
+                            className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black px-3 py-1.5 rounded-xl shadow shrink-0 flex items-center gap-1"
+                          >
+                            <span>📞</span>
+                            <span>{hl.num}</span>
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* NATIVE MOBILE STICKY BOTTOM APP NAVIGATION BAR */}
+              <nav className={`sm:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-lg shadow-2xl px-2 py-1.5 flex items-center justify-around transition-colors ${
+                isDark ? 'bg-slate-900/95 border-slate-800 text-slate-300' : 'bg-white/95 border-slate-200 text-slate-700'
+              }`}>
+                {/* Donors Tab */}
+                <button
+                  onClick={() => {
+                    setActiveTab('donors');
+                    window.scrollTo({ top: 380, behavior: 'smooth' });
+                  }}
+                  className={`flex flex-col items-center justify-center p-1 rounded-xl transition cursor-pointer flex-1 ${
+                    activeTab === 'donors' ? 'text-rose-600 font-black' : 'text-slate-500'
+                  }`}
+                >
+                  <span className="text-lg">🩸</span>
+                  <span className="text-[10px] tracking-tight">{lang === 'ur' ? 'ڈونرز' : 'Donors'}</span>
+                </button>
+
+                {/* Emergency Blood Request */}
+                <button
+                  onClick={() => setShowPostReqModal(true)}
+                  className="flex flex-col items-center justify-center p-1 rounded-xl text-amber-500 hover:text-amber-600 transition cursor-pointer flex-1"
+                >
+                  <span className="text-lg">🚨</span>
+                  <span className="text-[10px] font-bold tracking-tight">{lang === 'ur' ? 'خون چاہیے' : 'Need Blood'}</span>
+                </button>
+
+                {/* Elevated Register Donor Center Button */}
+                <button
+                  onClick={() => setShowRegisterModal(true)}
+                  className="-mt-5 bg-gradient-to-tr from-rose-600 via-rose-700 to-red-900 text-white w-12 h-12 rounded-full flex flex-col items-center justify-center shadow-lg shadow-rose-600/50 ring-4 ring-white dark:ring-slate-900 cursor-pointer active:scale-95 transition"
+                >
+                  <span className="text-xl font-bold leading-none">+</span>
+                  <span className="text-[8px] font-black uppercase mt-0.5">{lang === 'ur' ? 'ڈونر' : 'Register'}</span>
+                </button>
+
+                {/* Helplines / 1122 */}
+                <button
+                  onClick={() => setShowHelplinesModal(true)}
+                  className="flex flex-col items-center justify-center p-1 rounded-xl text-rose-500 hover:text-rose-600 transition cursor-pointer flex-1"
+                >
+                  <span className="text-lg">📞</span>
+                  <span className="text-[10px] font-bold tracking-tight">{lang === 'ur' ? '1122 کال' : 'Helpline'}</span>
+                </button>
+
+                {/* Requests Tab */}
+                <button
+                  onClick={() => {
+                    setActiveTab('requests');
+                    window.scrollTo({ top: 380, behavior: 'smooth' });
+                  }}
+                  className={`flex flex-col items-center justify-center p-1 rounded-xl transition cursor-pointer flex-1 ${
+                    activeTab === 'requests' ? 'text-amber-600 font-black' : 'text-slate-500'
+                  }`}
+                >
+                  <span className="text-lg">📢</span>
+                  <span className="text-[10px] font-bold tracking-tight">{lang === 'ur' ? 'اپیلیں' : 'Appeals'}</span>
+                </button>
+              </nav>
+            </div>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

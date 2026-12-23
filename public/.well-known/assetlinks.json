@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.pak_blood_portal.twa",
+      "sha256_cert_fingerprints": [
+        "11:3A:84:1B:C3:18:D7:0C:73:EA:E1:A2:43:21:B0:7C:7E:AC:50:D5:6F:22:54:71:C3:20:7C:79:64:5A:D3:07",
+        "7E:A7:36:65:48:99:AA:82:49:2F:16:1F:B1:01:A0:E6:E0:41:A2:B0:3E:28:60:E5:A9:72:EE:9E:C1:89:FE:E0"
+      ]
+    }
+  }
+]
